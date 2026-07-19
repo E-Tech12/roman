@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Girlfriend Day ❤</title>
+<meta name="description" content="A handcrafted digital love letter." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- Tailwind (CDN, config inline) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#FFF8F0', blush:'#F7C9D9', rosegold:'#C98A9E',
+          lavender:'#C9B6E4', purple:'#8E6BB0', peach:'#FFD9B0', gold:'#D4AF6E'
+        },
+        fontFamily: {
+          display: ['"Cormorant Garamond"','serif'],
+          hand: ['"Great Vibes"','cursive'],
+          body: ['Poppins','sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="font-body bg-cream text-[#4a3550] antialiased">
+
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loading-screen">
+  <canvas id="loader-heart-canvas"></canvas>
+  <p class="loading-text">Preparing something special for someone very special&hellip;</p>
+  <div class="loading-bar-track"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- ================= CUSTOM CURSOR ================= -->
+<div id="cursor-heart"><i class="fa-solid fa-heart"></i></div>
+
+<!-- ================= AMBIENT BACKGROUND LAYER ================= -->
+<div id="bg-layer"></div>
+
+<!-- ================= HERO ================= -->
+<section id="hero" class="sky-gradient px-6">
+  <div class="hero-frame hidden md:block"></div>
+  <div class="relative z-10 flex flex-col items-center">
+    <div class="hero-monogram mb-6"><i class="fa-solid fa-heart text-gold text-sm"></i></div>
+    <span class="eyebrow mb-5">For the one who has my whole heart</span>
+    <h1 class="hero-title font-display font-semibold grad-text glow-text">
+      Happy<br class="md:hidden">
+      <span class="italic font-normal">Girlfriend</span> Day
+    </h1>
+    <p class="hero-sub font-display italic mt-7 mb-3 text-[#5b4066]">
+      <span id="typed-hero"></span>
+    </p>
+    <button id="open-heart-btn" class="btn-glow mt-10 font-body">
+      Open My Heart <i class="fa-solid fa-heart ml-2"></i>
+    </button>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-rosegold/70 animate-bounce text-sm tracking-widest">
+    <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ================= LOVE LETTER ================= -->
+<section id="letter-section" class="py-28 px-6 sky-gradient">
+  <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+    <span class="eyebrow">A letter, just for you</span>
+    <h2 class="font-display text-4xl md:text-6xl font-semibold mt-3">Click the <span class="font-hand text-5xl md:text-7xl text-rosegold">envelope</span> to open it</h2>
+  </div>
+  <div class="envelope-wrap reveal">
+    <div class="envelope" id="envelope">
+      <div class="letter-paper"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal"><i class="fa-solid fa-heart"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- Letter Modal -->
+<div id="letter-modal">
+  <div class="letter-card">
+    <button id="close-letter" class="absolute top-4 right-4 text-purple hover:text-rosegold transition">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-heart text-rosegold text-2xl"></i>
+      <i class="fa-solid fa-sparkles text-gold text-sm ml-2"></i>
+    </div>
+    <p id="letter-text" class="font-hand text-2xl md:text-3xl leading-relaxed whitespace-pre-line text-[#5b4066]"></p>
+  </div>
+</div>
+
+<!-- ================= TIMELINE OF LOVE ================= -->
+<section id="timeline" class="py-28 px-6 bg-cream">
+  <div class="max-w-3xl mx-auto text-center mb-20 reveal">
+    <span class="eyebrow">Our story so far</span>
+    <h2 class="font-display text-5xl md:text-7xl font-semibold mt-3">Timeline <span class="italic font-normal text-purple">of Love</span></h2>
+  </div>
+  <div class="relative max-w-4xl mx-auto">
+    <div class="timeline-line"></div>
+    <div class="space-y-20">
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12 text-right pr-6">
+          <div class="glass rounded-2xl p-6">
+            <span class="timeline-number">I</span><h3 class="font-display text-2xl font-semibold text-rosegold mt-1">The day we met</h3>
+            <p class="text-sm mt-2">The moment our story quietly began.</p>
+          </div>
+        </div>
+        <div class="timeline-dot z-10"></div>
+        <div class="w-5/12"></div>
+      </div>
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12"></div>
+        <div class="timeline-dot z-10"></div>
+        <div class="w-5/12 pl-6">
+          <div class="glass rounded-2xl p-6">
+            <span class="timeline-number">II</span><h3 class="font-display text-2xl font-semibold text-purple mt-1">First conversation</h3>
+            <p class="text-sm mt-2">Words that turned into something more.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12 text-right pr-6">
+          <div class="glass rounded-2xl p-6">
+            <span class="timeline-number">III</span><h3 class="font-display text-2xl font-semibold text-rosegold mt-1">First laugh together</h3>
+            <p class="text-sm mt-2">I knew then I wanted to hear that laugh forever.</p>
+          </div>
+        </div>
+        <div class="timeline-dot z-10"></div>
+        <div class="w-5/12"></div>
+      </div>
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12"></div>
+        <div class="timeline-dot z-10"></div>
+        <div class="w-5/12 pl-6">
+          <div class="glass rounded-2xl p-6">
+            <span class="timeline-number">IV</span><h3 class="font-display text-2xl font-semibold text-purple mt-1">Favorite memory</h3>
+            <p class="text-sm mt-2">A day I'll replay in my mind forever.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12 text-right pr-6">
+          <div class="glass rounded-2xl p-6">
+            <span class="timeline-number">V</span><h3 class="font-display text-2xl font-semibold text-rosegold mt-1">Today</h3>
+            <p class="text-sm mt-2">Still choosing you, still falling more.</p>
+          </div>
+        </div>
+        <div class="timeline-dot z-10"></div>
+        <div class="w-5/12"></div>
+      </div>
+
+      <div class="timeline-item flex items-center justify-between w-full">
+        <div class="w-5/12"></div>
+        <div class="timeline-dot z-10 glow"></div>
+        <div class="w-5/12 pl-6">
+          <div class="glass rounded-2xl p-6 glow">
+            <h3 class="font-display text-2xl font-semibold text-gold">Forever</h3>
+            <p class="text-sm mt-2">Every chapter still left to write, with you.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEMORY GALLERY ================= -->
+<section id="gallery" class="py-28 px-6 sky-gradient overflow-hidden">
+  <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+    <span class="eyebrow">Moments worth keeping</span>
+    <h2 class="font-display text-4xl md:text-6xl font-semibold mt-3">Memory <span class="font-hand text-5xl md:text-7xl text-rosegold">Gallery</span></h2>
+    <p class="text-sm mt-3 text-[#6b5476]">Swap these placeholders for your own photos in /assets — see comment in the code.</p>
+  </div>
+
+  <!--
+    NOTE: No real photos were provided, so each slide below is an illustrated
+    polaroid placeholder. To use real photos, replace each .polaroid-photo div
+    with: <img src="assets/your-photo.jpg" class="w-full aspect-square object-cover rounded-sm">
+  -->
+  <div class="swiper memory-swiper">
+    <div class="swiper-wrapper pb-14">
+
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#F7C9D9,#C98A9E);"><i class="fa-solid fa-heart"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">the day we met</p>
+        </div>
+      </div>
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#C9B6E4,#8E6BB0);"><i class="fa-solid fa-mug-hot"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">our first coffee date</p>
+        </div>
+      </div>
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#FFD9B0,#C98A9E);"><i class="fa-solid fa-sun"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">golden hour walk</p>
+        </div>
+      </div>
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#8E6BB0,#C9B6E4);"><i class="fa-solid fa-film"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">movie night</p>
+        </div>
+      </div>
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#F7C9D9,#FFD9B0);"><i class="fa-solid fa-cake-candles"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">your birthday</p>
+        </div>
+      </div>
+      <div class="swiper-slide !w-64">
+        <div class="polaroid">
+          <div class="polaroid-photo" style="background:linear-gradient(135deg,#D4AF6E,#C98A9E);"><i class="fa-solid fa-plane"></i></div>
+          <p class="font-hand text-xl text-center mt-2 text-[#5b4066]">our little trip</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="swiper-pagination mt-4"></div>
+  </div>
+</section>
+
+<!-- ================= REASONS WHY I LOVE YOU ================= -->
+<section id="reasons" class="py-28 px-6 bg-cream">
+  <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+    <span class="eyebrow">20 little truths</span>
+    <h2 class="font-display text-4xl md:text-6xl font-semibold mt-3 leading-tight">20 Reasons <span class="italic font-normal text-purple">Why I Love You</span></h2>
+    <p class="text-sm mt-3 text-[#6b5476]">Tap a card to flip it and reveal the reason.</p>
+  </div>
+  <div id="reasons-grid" class="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
+</section>
+
+<!-- ================= HEART RAIN (fixed overlay, spans whole page) ================= -->
+<div id="heart-rain"></div>
+
+<!-- ================= INTERACTIVE HEART ================= -->
+<section id="interactive" class="py-32 px-6 sky-gradient flex flex-col items-center text-center relative">
+  <span class="eyebrow mb-4">Just for you</span>
+  <h2 class="font-display text-4xl md:text-5xl font-semibold mb-12">Tap the Heart</h2>
+  <svg id="interactive-heart" viewBox="0 0 32 29.6">
+    <path fill="url(#heartGrad)" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+      c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+    <defs>
+      <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C98A9E"/>
+        <stop offset="100%" stop-color="#8E6BB0"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <p id="heart-message" class="heart-msg font-display italic text-2xl mt-10 text-rosegold max-w-md">
+    I love you more than words can ever explain.
+  </p>
+</section>
+
+<!-- ================= LOVE COUNTER ================= -->
+<section id="counter" class="py-28 px-6 bg-cream text-center">
+  <span class="eyebrow">Every second counts</span>
+  <h2 class="font-display text-5xl md:text-7xl font-semibold mt-3 mb-14">We've <span class="italic font-normal text-rosegold">Shared</span></h2>
+  <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="glass rounded-2xl p-6 reveal">
+      <p class="counter-num grad-text" id="count-days">0</p>
+      <p class="text-xs eyebrow mt-2"><i class="fa-solid fa-heart text-rosegold"></i> Days</p>
+    </div>
+    <div class="glass rounded-2xl p-6 reveal">
+      <p class="counter-num grad-text" id="count-hours">0</p>
+      <p class="text-xs eyebrow mt-2"><i class="fa-solid fa-heart text-rosegold"></i> Hours</p>
+    </div>
+    <div class="glass rounded-2xl p-6 reveal">
+      <p class="counter-num grad-text" id="count-mins">0</p>
+      <p class="text-xs eyebrow mt-2"><i class="fa-solid fa-heart text-rosegold"></i> Minutes</p>
+    </div>
+    <div class="glass rounded-2xl p-6 reveal">
+      <p class="counter-num grad-text" id="count-secs">0</p>
+      <p class="text-xs eyebrow mt-2"><i class="fa-solid fa-heart text-rosegold"></i> Seconds</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WISHES WALL ================= -->
+<section id="wishes" class="py-32 px-6 sky-gradient relative overflow-hidden" style="min-height:60vh;">
+  <div class="max-w-3xl mx-auto text-center mb-8 reveal relative z-10">
+    <span class="eyebrow">Floating into forever</span>
+    <h2 class="font-display text-4xl md:text-6xl font-semibold mt-3">Wishes <span class="font-hand text-5xl md:text-7xl text-purple">Wall</span></h2>
+  </div>
+  <div id="wishes-wall" class="relative w-full" style="height:320px;"></div>
+</section>
+
+<!-- ================= SURPRISE SECTION ================= -->
+<section id="surprise-section" class="py-32 px-6 text-center relative min-h-[80vh] flex flex-col items-center justify-center">
+  <div id="night-stars" class="absolute inset-0"></div>
+  <div class="moon" style="left:12%; top:15%;"></div>
+
+  <button id="surprise-btn" class="btn-glow relative z-10 font-body">
+    Click if you love surprises <i class="fa-solid fa-wand-magic-sparkles ml-2"></i>
+  </button>
+
+  <svg id="surprise-heart" class="relative z-10 mt-10" width="120" height="112" viewBox="0 0 32 29.6">
+    <path fill="#fff" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+      c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+  </svg>
+
+  <p id="surprise-text" class="font-display italic text-2xl md:text-3xl text-white/90 mt-10 max-w-lg relative z-10 opacity-0 translate-y-4">
+    If I had one wish... I'd choose to spend every tomorrow with you.
+  </p>
+</section>
+
+<!-- ================= PROMISE CARDS ================= -->
+<section id="promises" class="py-28 px-6 bg-cream">
+  <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+    <span class="eyebrow">What I vow</span>
+    <h2 class="font-display text-5xl md:text-7xl font-semibold mt-3">Promise <span class="italic font-normal text-gold">Cards</span></h2>
+  </div>
+  <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="promise-card glass rounded-2xl p-8 text-center reveal">
+      <i class="fa-solid fa-hand-holding-heart text-3xl text-rosegold mb-4"></i>
+      <p class="font-display text-lg">I promise to support you.</p>
+    </div>
+    <div class="promise-card glass rounded-2xl p-8 text-center reveal">
+      <i class="fa-solid fa-face-smile text-3xl text-purple mb-4"></i>
+      <p class="font-display text-lg">I promise to make you smile.</p>
+    </div>
+    <div class="promise-card glass rounded-2xl p-8 text-center reveal">
+      <i class="fa-solid fa-dove text-3xl text-gold mb-4"></i>
+      <p class="font-display text-lg">I promise to always respect you.</p>
+    </div>
+    <div class="promise-card glass rounded-2xl p-8 text-center reveal">
+      <i class="fa-solid fa-infinity text-3xl text-rosegold mb-4"></i>
+      <p class="font-display text-lg">I promise to choose you every day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DREAM FUTURE ROADMAP ================= -->
+<section id="dream-future" class="py-28 px-6 sky-gradient">
+  <div class="max-w-3xl mx-auto text-center mb-20 reveal">
+    <span class="eyebrow">What's still ahead</span>
+    <h2 class="font-display text-4xl md:text-6xl font-semibold mt-3">Dream <span class="font-hand text-5xl md:text-7xl text-rosegold">Future</span></h2>
+  </div>
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+    <div class="roadmap-node glass rounded-2xl p-8 text-center">
+      <i class="fa-solid fa-plane-departure text-3xl text-rosegold mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">Travel Together</h3>
+      <p class="text-sm mt-2">New cities, new stamps, same hand to hold.</p>
+    </div>
+    <div class="roadmap-node glass rounded-2xl p-8 text-center">
+      <i class="fa-solid fa-couch text-3xl text-purple mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">Movie Nights</h3>
+      <p class="text-sm mt-2">Blankets, popcorn, your head on my shoulder.</p>
+    </div>
+    <div class="roadmap-node glass rounded-2xl p-8 text-center">
+      <i class="fa-solid fa-mountain-sun text-3xl text-gold mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">Sunsets</h3>
+      <p class="text-sm mt-2">A thousand more, all watched together.</p>
+    </div>
+    <div class="roadmap-node glass rounded-2xl p-8 text-center">
+      <i class="fa-solid fa-compass text-3xl text-rosegold mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">New Adventures</h3>
+      <p class="text-sm mt-2">Every "yes, let's do it" with you.</p>
+    </div>
+    <div class="roadmap-node glass rounded-2xl p-8 text-center">
+      <i class="fa-solid fa-tree text-3xl text-purple mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">Growing Old</h3>
+      <p class="text-sm mt-2">Grey hair, same laugh, same love.</p>
+    </div>
+    <div class="roadmap-node glass rounded-2xl p-8 text-center glow">
+      <i class="fa-solid fa-infinity text-3xl text-gold mb-4"></i>
+      <h3 class="font-display text-xl font-semibold">Forever</h3>
+      <p class="text-sm mt-2">The longest, best chapter of all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer-night" class="py-24 px-6 text-center text-white/90 relative">
+  <div id="footer-stars" class="absolute inset-0"></div>
+  <div class="relative z-10 max-w-2xl mx-auto">
+    <p class="font-display italic text-xl md:text-2xl leading-relaxed">
+      You are the most beautiful chapter of my life.<br>
+      Thank you for being my happiness.<br>
+      Happy Girlfriend Day.<br>
+      I love you today, tomorrow, and always.
+    </p>
+    <div class="mt-10 flex items-center justify-center gap-3">
+      <i class="fa-solid fa-heart footer-heart text-rosegold text-3xl"></i>
+      <span class="font-display text-lg tracking-wide">Forever Yours</span>
+      <i class="fa-solid fa-heart footer-heart text-rosegold text-3xl"></i>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MUSIC PLAYER ================= -->
+<div id="music-player" class="glass-dark text-white">
+  <div class="album-art" id="album-art"></div>
+  <div class="flex-1 min-w-0">
+    <p class="text-xs font-medium truncate">Our Song</p>
+    <p class="text-[10px] opacity-70 truncate">add your track in the code</p>
+  </div>
+  <button id="play-pause-btn" class="w-8 h-8 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 transition flex-shrink-0">
+    <i id="play-pause-icon" class="fa-solid fa-play text-xs"></i>
+  </button>
+  <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" class="w-14 accent-rosegold flex-shrink-0">
+</div>
+
+<!-- Background audio: replace src with your own song file in /assets -->
+<audio id="bg-audio" loop preload="auto">
+  <source src="assets/our-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
